@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Seze ✨</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-glow: #ff758c;
+            --secondary-glow: #ff7eb3;
+        }
+
+        /* Animated Aesthetic Mesh Background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            background-size: 300% 300%;
+            animation: fluidGradient 12s ease infinite;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes fluidGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Premium Glassmorphism Card Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 50px 40px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(255, 117, 140, 0.15), 
+                        0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 85%;
+            width: 440px;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        /* Elegant Headline typography */
+        h1 {
+            font-size: 1.8em;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #4a4a4a;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        /* Romantic, Stylized Script for her Name */
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 800;
+            font-size: 4.2em;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b, #9b5de5, #00f5d4);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        p {
+            font-size: 1.05em;
+            color: #5c5c5c;
+            line-height: 1.7;
+            font-weight: 400;
+            margin: 0 auto 25px auto;
+            max-width: 90%;
+        }
+
+        /* Sleek, Minimal Countdown Blocks */
+        .countdown-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .time-block {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 14px 0;
+            border-radius: 20px;
+            width: 85px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .time-block:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-digit {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #2d2d2d;
+            display: block;
+            font-variant-numeric: tabular-nums;
+            background: linear-gradient(180deg, #2d2d2d, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .time-label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .timezone-tag {
+            font-size: 0.75em;
+            color: rgba(0,0,0,0.35);
+            letter-spacing: 1px;
+            margin-top: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Birthday Celebration Mode (Hidden initially) */
+        #celebration-view {
+            display: none;
+        }
+
+        #celebration-view h1 {
+            font-size: 2.2em;
+            color: #ff3366;
+            font-weight: 800;
+        }
+
+        /* Aesthetic Pastel Floating Confetti */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatDown 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COUNTDOWN VIEW -->
+    <div id="countdown-view" class="glass-card">
+        <h1>Counting down for</h1>
+        <div class="name">Seze</div>
+        <p>The best day of the year is almost here. Hold on tight, something magical happens at midnight.</p>
+        
+        <div class="countdown-row">
+            <div class="time-block"><span id="hours" class="time-digit">00</span><span class="time-label">Hrs</span></div>
+            <div class="time-block"><span id="minutes" class="time-digit">00</span><span class="time-label">Min</span></div>
+            <div class="time-block"><span id="seconds" class="time-digit">00</span><span class="time-label">Sec</span></div>
+        </div>
+        <div class="timezone-tag">✨ Sri Lanka Time (GMT +5:30) ✨</div>
+    </div>
+
+    <!-- CELEBRATION VIEW -->
+    <div id="celebration-view" class="glass-card">
+        <h1>✨ Happy Birthday ✨</h1>
+        <div class="name">Seze</div>
+        <p style="font-size: 1.2em; font-weight: 600; color: #ff3366; margin-bottom: 15px;">It's officially June 19th! 🥂</p>
+        <p>Wishing you a day as endlessly beautiful, vibrant, and incredible as you are. May this year bring you all the magic you deserve. Happy Birthday! 🤍🍰✨</p>
+    </div>
+
+    <script>
+        // Set target countdown to exactly June 19th at Midnight Sri Lanka Time
+        const targetDateStr = "2026-06-19T00:00:00+05:30";
+        const targetTime = new Date(targetDateStr).getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetTime - now;
+
+            if (difference <= 0) {
+                clearInterval(timer);
+                
+                // Beautiful fluid transition to celebration view
+                document.getElementById("countdown-view").style.display = "none";
+                document.getElementById("celebration-view").style.display = "block";
+                document.title = "Happy Birthday Seze! ✨🎈";
+                
+                // Spawn premium aesthetic particles
+                setInterval(spawnAestheticParticle, 80);
+            } else {
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+            }
+        }, 1000);
+
+        // Generates premium, soft pastel aesthetic confetti drifting gently down
+        function spawnAestheticParticle() {
+            const colors = ['#ffb7b2', '#ffdac1', '#e2f0cb', '#b5ead7', '#c7ceea', '#ff9aa2', '#ffffff'];
+            const shapes = ['🌸', '✨', '🤍', '✦', '🎈'];
+            
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            
+            // Mix of micro-shapes and elegant emojis
+            if(Math.random() > 0.4) {
+                p.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+                p.style.fontSize = Math.random() * 12 + 16 + 'px';
+            } else {
+                p.style.width = Math.random() * 8 + 6 + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            }
+            
+            p.style.left = Math.random() * 100 + 'vw';
+            // Variable horizontal drift
+            p.style.setProperty('transform', `translateX(${Math.random() * 60 - 30}px)`);
+            p.style.animationDuration = Math.random() * 2 + 4 + 's';
+            
+            document.body.appendChild(p);
+            
+            setTimeout(() => { p.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
